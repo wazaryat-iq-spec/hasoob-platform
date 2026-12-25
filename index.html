@@ -178,6 +178,7 @@ li span{
   transition:transform .16s ease,box-shadow .16s ease
 }
 .item-link:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(108,59,217,.24)}
+.quiz-meta{font-size:.88rem;color:var(--muted);font-weight:600;margin-bottom:4px}
 #q{font-weight:600;color:var(--navy);margin:8px 0 12px}
 #answer{min-height:2.2em;margin:8px 0 12px;padding:4px 10px;color:var(--violet);font-weight:700}
 #next{
@@ -238,6 +239,7 @@ footer a:hover{text-decoration:underline}
 
   <section id="quiz">
     <h2 id="quiz-heading">سؤال تدريبي</h2>
+    <p class="quiz-meta" id="quiz-meta"></p>
     <p id="q"></p>
     <div class="keys" id="opts"></div>
     <div id="answer" aria-live="polite"></div>
@@ -256,6 +258,13 @@ const malazem = {
   "الثاني المتوسط": "https://drive.google.com/file/d/1DkYgZJ5SSZP8kxtEjnfOI8tBKoVsIU8Q/view?usp=drivesdk",
   "الرابع الإعدادي": "https://drive.google.com/file/d/1SBs_QjDoo4ctxErPriwOKmL7uOGI_sch/view?usp=drivesdk",
   "الخامس الإعدادي": "https://drive.google.com/file/d/15ohkaqMYKtUVdcUxd3UgSnAU2Il4cchJ/view?usp=drivesdk"
+};
+
+const yearlyPlans = {
+  "الأول المتوسط": "https://drive.google.com/file/d/13N-ndt51nRWuZ_jztvo1NDr8Rv3Fol_9/view?usp=drivesdk",
+  "الثاني المتوسط": "https://drive.google.com/file/d/1YP5sk9fHF8rfyXkkExOpEFtcdCLBcnAf/view?usp=drivesdk",
+  "الرابع الإعدادي": "https://drive.google.com/file/d/1k4JrWGaN_Tb06IMKWT1XBUcX7YKP9VUI/view?usp=drivesdk",
+  "الخامس الإعدادي": "https://drive.google.com/file/d/1iXXJ_ntCyITWcDt2xiVhSSEXg3FZR8od/view?usp=drivesdk"
 };
 
 const data = {
@@ -279,22 +288,34 @@ const quizByGrade = {
   "الأول المتوسط": [
     ["ما الذي يُعدّ «عقل» الحاسوب؟", ["المعالج", "الشاشة", "الطابعة"], 0],
     ["أيّ مما يلي من وحدات الإدخال؟", ["السماعة", "لوحة المفاتيح", "الطابعة"], 1],
-    ["أيّ ذاكرة تفقد محتواها عند إطفاء الحاسوب؟", ["القرص الصلب", "ROM", "RAM"], 2]
+    ["أيّ ذاكرة تفقد محتواها عند إطفاء الحاسوب؟", ["القرص الصلب", "ROM", "RAM"], 2],
+    ["ما المكوّن المسؤول عن تحويل البيانات إلى معلومات مفهومة؟", ["وحدة المعالجة", "كابل الطاقة", "غطاء الصندوق"], 0],
+    ["أيّ جهاز يُعدّ من وسائط التخزين الثانوية؟", ["الفلاش ميموري", "الفأرة", "الميكروفون"], 0],
+    ["ماذا يُسمّى الجزء الملموس من الحاسوب؟", ["العتاد (Hardware)", "البرمجيات", "المتصفح"], 0]
   ],
   "الثاني المتوسط": [
     ["ما وظيفة نظام التشغيل الأساسي في الحاسوب؟", ["إدارة العتاد والبرمجيات", "طباعة المستندات فقط", "تصميم الصور"], 0],
     ["أيّ من التالي يُعدّ وحدة إخراج؟", ["الفأرة", "الماسح الضوئي", "الشاشة"], 2],
-    ["ما فائدة إنشاء مجلدات لتنظيم الملفات؟", ["تسهيل الوصول والترتيب", "زيادة سرعة الإنترنت", "حذف الفيروسات تلقائياً"], 0]
+    ["ما فائدة إنشاء مجلدات لتنظيم الملفات؟", ["تسهيل الوصول والترتيب", "زيادة سرعة الإنترنت", "حذف الفيروسات تلقائياً"], 0],
+    ["ما اختصار لوحة المفاتيح الشائع لنسخ العنصر المحدد؟", ["Ctrl + C", "Alt + F4", "Ctrl + Z"], 0],
+    ["أين تُحفظ الملفات المحذوفة مؤقتاً في نظام ويندوز؟", ["سلة المحذوفات", "لوحة التحكم", "الرسام"], 0],
+    ["ما وظيفة أداة البحث في نظام التشغيل؟", ["العثور السريع على الملفات والبرامج", "تجزئة القرص الصلب", "تعريف كارت الشاشة"], 0]
   ],
   "الرابع الإعدادي": [
     ["ما الهدف الأساسي من الخوارزمية في البرمجة؟", ["خطوات متسلسلة لحل مسألة", "تصميم غلاف البرنامج", "توسيع سعة القرص"], 0],
     ["أيّ نوع من البيانات يُستخدم لتخزين الأعداد الصحيحة؟", ["Integer", "Boolean", "String"], 0],
-    ["ما وظيفة الجملة الشرطية في البرامج؟", ["اتخاذ قرار بناءً على شرط", "تكرار الإخراج دون توقف", "إغلاق النظام"], 0]
+    ["ما وظيفة الجملة الشرطية في البرامج؟", ["اتخاذ قرار بناءً على شرط", "تكرار الإخراج دون توقف", "إغلاق النظام"], 0],
+    ["ما شكل المخطط الانسيابي الذي يمثّل عملية القرار؟", ["المعيّن", "المستطيل", "الدائرة"], 0],
+    ["أيّ نوع بيانات يقبل قيمتين فقط (صح أو خطأ)؟", ["Boolean", "Float", "Char"], 0],
+    ["متى تُستخدم الحلقات التكرارية (Loops)؟", ["لتنفيذ جملة أو كتلة أكثر من مرة", "لحذف المتغيرات من الذاكرة", "لإيقاف المترجم"], 0]
   ],
   "الخامس الإعدادي": [
     ["أيّ نظام ملفات يدعم الملفات الكبيرة والصلاحيات المتقدمة على القرص الصلب؟", ["NTFS", "FAT32 فقط", "TXT"], 0],
     ["ما البرنامج المكتبي المخصّص للعروض التقديمية في حزمة Office؟", ["PowerPoint", "Excel", "Notepad"], 0],
-    ["في جداول البيانات (Excel)، ماذا تفعل الصيغ والدوال؟", ["إجراء الحسابات وتحليل القيم", "تجزئة القرص الصلب", "إدارة الشبكات اللاسلكية"], 0]
+    ["في جداول البيانات (Excel)، ماذا تفعل الصيغ والدوال؟", ["إجراء الحسابات وتحليل القيم", "تجزئة القرص الصلب", "إدارة الشبكات اللاسلكية"], 0],
+    ["ما الهدف من تقسيم القرص الصلب (Partitioning)؟", ["فصل النظام عن البيانات وتنظيم المساحة", "رفع تردد المعالج", "إلغاء تعريفات الشبكة"], 0],
+    ["بماذا تبدأ الصيغة الحسابية في برنامج Excel عادةً؟", ["علامة المساواة (=)", "علامة النجمة (*)", "الفاصلة المنقوطة (;)"], 0],
+    ["أيّ ميزة في Office 2016 تساعد على إدارة الملفات المشتركة؟", ["الحفظ والمشاركة السحابية", "حذف نظام الملفات", "تعطيل لوحة المفاتيح"], 0]
   ]
 };
 
@@ -324,6 +345,7 @@ function draw() {
 
   const hasMalzamaTab = (who === "الطالب" && tab === "الملازم") || (who === "المدرّس" && tab === "الخطط");
   const url = malazem[grade];
+  const planUrl = who === "المدرّس" && tab === "الخطط" ? yearlyPlans[grade] : null;
 
   $("list").replaceChildren(...data[who][tab].map((t, idx) => {
     const li = document.createElement("li");
@@ -331,6 +353,14 @@ function draw() {
       const a = document.createElement("a");
       a.className = "item-link";
       a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "فتح / تحميل PDF";
+      li.append(t, a);
+    } else if (t === "الخطة السنوية" && planUrl) {
+      const a = document.createElement("a");
+      a.className = "item-link";
+      a.href = planUrl;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = "فتح / تحميل PDF";
@@ -349,8 +379,10 @@ function draw() {
 
 function renderQuiz() {
   const qs = quizByGrade[grade] || quizByGrade[grades[0]];
-  const [q, o, a] = qs[n % qs.length];
+  const index = n % qs.length;
+  const [q, o, a] = qs[index];
   $("quiz-heading").textContent = "سؤال تدريبي — " + grade;
+  $("quiz-meta").textContent = "السؤال " + (index + 1) + " من " + qs.length;
   $("q").textContent = q;
   $("answer").textContent = "";
   $("opts").replaceChildren(...o.map((t, i) => {
