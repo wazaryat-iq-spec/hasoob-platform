@@ -165,6 +165,19 @@ li span{
   padding:3px 10px;border-radius:999px;
   font-size:.78rem;white-space:nowrap
 }
+.item-link{
+  color:#fff;
+  background:linear-gradient(135deg,var(--navy),var(--violet));
+  padding:5px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+  border:1px solid var(--gold-light);
+  transition:transform .16s ease,box-shadow .16s ease
+}
+.item-link:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(108,59,217,.24)}
 #q{font-weight:600;color:var(--navy);margin:8px 0 12px}
 #answer{min-height:2.2em;margin:8px 0 12px;padding:4px 10px;color:var(--violet);font-weight:700}
 #next{
@@ -224,7 +237,7 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <section id="quiz">
-    <h2>سؤال تدريبي عام</h2>
+    <h2 id="quiz-heading">سؤال تدريبي</h2>
     <p id="q"></p>
     <div class="keys" id="opts"></div>
     <div id="answer" aria-live="polite"></div>
@@ -238,22 +251,54 @@ footer a:hover{text-decoration:underline}
 </main>
 
 <script>
+const malazem = {
+  "الأول المتوسط": "https://drive.google.com/file/d/17mQx_AFBeETvfFAI5jchcO72e52ctmeD/view?usp=drivesdk",
+  "الثاني المتوسط": "https://drive.google.com/file/d/1DkYgZJ5SSZP8kxtEjnfOI8tBKoVsIU8Q/view?usp=drivesdk",
+  "الرابع الإعدادي": "https://drive.google.com/file/d/1SBs_QjDoo4ctxErPriwOKmL7uOGI_sch/view?usp=drivesdk",
+  "الخامس الإعدادي": "https://drive.google.com/file/d/15ohkaqMYKtUVdcUxd3UgSnAU2Il4cchJ/view?usp=drivesdk"
+};
+
 const data = {
   "الطالب": {
-    "المناهج": ["فهرس الكتاب", "شرح الفصول", "التطبيقات العملية"],
+    "المناهج": ["ملزمة الحاسوب (PDF)", "فهرس الكتاب", "شرح الفصول", "التطبيقات العملية"],
     "الملخصات": ["ملخص الفصل الأول", "أهم المصطلحات", "مراجعة ليلة الامتحان"],
     "الأسئلة": ["أسئلة الفصول", "نماذج امتحانات", "أسئلة مع الأجوبة"],
     "الجداول": ["جدول الحصص", "جدول الامتحانات"]
   },
   "المدرّس": {
-    "الخطط": ["الخطة السنوية", "الخطة اليومية", "خطة المختبر"],
+    "الخطط": ["ملزمة الحاسوب المرجعية (PDF)", "الخطة السنوية", "الخطة اليومية", "خطة المختبر"],
     "السجلات": ["سجل الدرجات", "متابعة الحضور", "متابعة الواجبات"],
     "الأسئلة": ["بنك الأسئلة", "نماذج الإجابة"],
     "الجداول": ["توزيع المنهج على الأشهر", "جدول المختبر"]
   }
 };
+
 const grades = ["الأول المتوسط","الثاني المتوسط","الرابع الإعدادي","الخامس الإعدادي"];
-let who = "الطالب", grade = grades[0], tab = "المناهج";
+
+const quizByGrade = {
+  "الأول المتوسط": [
+    ["ما الذي يُعدّ «عقل» الحاسوب؟", ["المعالج", "الشاشة", "الطابعة"], 0],
+    ["أيّ مما يلي من وحدات الإدخال؟", ["السماعة", "لوحة المفاتيح", "الطابعة"], 1],
+    ["أيّ ذاكرة تفقد محتواها عند إطفاء الحاسوب؟", ["القرص الصلب", "ROM", "RAM"], 2]
+  ],
+  "الثاني المتوسط": [
+    ["ما وظيفة نظام التشغيل الأساسي في الحاسوب؟", ["إدارة العتاد والبرمجيات", "طباعة المستندات فقط", "تصميم الصور"], 0],
+    ["أيّ من التالي يُعدّ وحدة إخراج؟", ["الفأرة", "الماسح الضوئي", "الشاشة"], 2],
+    ["ما فائدة إنشاء مجلدات لتنظيم الملفات؟", ["تسهيل الوصول والترتيب", "زيادة سرعة الإنترنت", "حذف الفيروسات تلقائياً"], 0]
+  ],
+  "الرابع الإعدادي": [
+    ["ما الهدف الأساسي من الخوارزمية في البرمجة؟", ["خطوات متسلسلة لحل مسألة", "تصميم غلاف البرنامج", "توسيع سعة القرص"], 0],
+    ["أيّ نوع من البيانات يُستخدم لتخزين الأعداد الصحيحة؟", ["Integer", "Boolean", "String"], 0],
+    ["ما وظيفة الجملة الشرطية في البرامج؟", ["اتخاذ قرار بناءً على شرط", "تكرار الإخراج دون توقف", "إغلاق النظام"], 0]
+  ],
+  "الخامس الإعدادي": [
+    ["أيّ نظام ملفات يدعم الملفات الكبيرة والصلاحيات المتقدمة على القرص الصلب؟", ["NTFS", "FAT32 فقط", "TXT"], 0],
+    ["ما البرنامج المكتبي المخصّص للعروض التقديمية في حزمة Office؟", ["PowerPoint", "Excel", "Notepad"], 0],
+    ["في جداول البيانات (Excel)، ماذا تفعل الصيغ والدوال؟", ["إجراء الحسابات وتحليل القيم", "تجزئة القرص الصلب", "إدارة الشبكات اللاسلكية"], 0]
+  ]
+};
+
+let who = "الطالب", grade = grades[0], tab = "المناهج", n = 0;
 const $ = id => document.getElementById(id);
 
 function keys(id, items, cur, pick) {
@@ -273,28 +318,39 @@ function keys(id, items, cur, pick) {
 function draw() {
   if (!data[who][tab]) tab = Object.keys(data[who])[0];
   keys("who", Object.keys(data), who, v => who = v);
-  keys("grade", grades, grade, v => grade = v);
+  keys("grade", grades, grade, v => { grade = v; n = 0; });
   keys("tab", Object.keys(data[who]), tab, v => tab = v);
   $("heading").textContent = tab + " — " + grade;
-  $("list").replaceChildren(...data[who][tab].map(t => {
+
+  const hasMalzamaTab = (who === "الطالب" && tab === "المناهج") || (who === "المدرّس" && tab === "الخطط");
+  const url = malazem[grade];
+
+  $("list").replaceChildren(...data[who][tab].map((t, idx) => {
     const li = document.createElement("li");
-    const s = document.createElement("span");
-    s.textContent = "قيد الإضافة";
-    li.append(t, s);
+    if (idx === 0 && hasMalzamaTab && url) {
+      const a = document.createElement("a");
+      a.className = "item-link";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "فتح / تحميل PDF";
+      li.append(t, a);
+    } else {
+      const s = document.createElement("span");
+      s.textContent = "قيد الإضافة";
+      li.append(t, s);
+    }
     return li;
   }));
+
   $("quiz").hidden = who !== "الطالب";
+  if (who === "الطالب") renderQuiz();
 }
 
-const qs = [
-  ["ما الذي يُعدّ «عقل» الحاسوب؟", ["المعالج", "الشاشة", "الطابعة"], 0],
-  ["أيّ مما يلي من وحدات الإدخال؟", ["السماعة", "لوحة المفاتيح", "الطابعة"], 1],
-  ["أيّ ذاكرة تفقد محتواها عند إطفاء الحاسوب؟", ["القرص الصلب", "ROM", "RAM"], 2]
-];
-let n = 0;
-
-function quiz() {
-  const [q, o, a] = qs[n];
+function renderQuiz() {
+  const qs = quizByGrade[grade] || quizByGrade[grades[0]];
+  const [q, o, a] = qs[n % qs.length];
+  $("quiz-heading").textContent = "سؤال تدريبي — " + grade;
   $("q").textContent = q;
   $("answer").textContent = "";
   $("opts").replaceChildren(...o.map((t, i) => {
@@ -305,9 +361,13 @@ function quiz() {
   }));
 }
 
-$("next").onclick = () => { n = (n + 1) % qs.length; quiz(); };
+$("next").onclick = () => {
+  const qs = quizByGrade[grade] || quizByGrade[grades[0]];
+  n = (n + 1) % qs.length;
+  renderQuiz();
+};
+
 draw();
-quiz();
 </script>
 </body>
 </html>
