@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منصة الحاسوب المدرسي — الست مثال</title>
-<meta name="description" content="منصة الحاسوب المدرسي بإشراف الست مثال عبد الكاظم محمد: ملازم PDF، خطط سنوية، ملخصات، وبنك أسئلة تفاعلي للأول والثاني المتوسط والرابع والخامس الإعدادي.">
-<meta name="keywords" content="ست مثال, الست مثال, منصة الحاسوب المدرسي, حاسوب, ملازم حاسوب, خطط سنوية, الأول المتوسط, الثاني المتوسط, الرابع الإعدادي, الخامس الإعدادي">
+<meta name="description" content="منصة الحاسوب المدرسي بإشراف الست مثال عبد الكاظم محمد: ملازم PDF، خطط سنوية، سجلات درجات، ملخصات، وبنك أسئلة تفاعلي للأول والثاني المتوسط والرابع والخامس الإعدادي.">
+<meta name="keywords" content="ست مثال, الست مثال, منصة الحاسوب المدرسي, حاسوب, ملازم حاسوب, خطط سنوية, سجل درجات, الأول المتوسط, الثاني المتوسط, الرابع الإعدادي, الخامس الإعدادي">
 <meta name="author" content="الست مثال عبد الكاظم محمد">
 <meta property="og:title" content="منصة الحاسوب المدرسي — الست مثال">
 <meta property="og:description" content="كل ما يحتاجه الطالب والمدرّس في مادة الحاسوب بإشراف الست مثال عبد الكاظم محمد.">
@@ -291,6 +291,13 @@ const yearlyPlans = {
   "الخامس الإعدادي": "https://drive.google.com/file/d/1iXXJ_ntCyITWcDt2xiVhSSEXg3FZR8od/view?usp=drivesdk"
 };
 
+const gradeRecords = {
+  "الأول المتوسط": "https://docs.google.com/document/d/1k4DydbjubA-q5j2FwwZAOsNDeCUYUXmA/edit?usp=drivesdk&ouid=103159066546104902673&rtpof=true&sd=true",
+  "الثاني المتوسط": "https://docs.google.com/document/d/1k4DydbjubA-q5j2FwwZAOsNDeCUYUXmA/edit?usp=drivesdk&ouid=103159066546104902673&rtpof=true&sd=true",
+  "الرابع الإعدادي": "https://docs.google.com/document/d/1k4DydbjubA-q5j2FwwZAOsNDeCUYUXmA/edit?usp=drivesdk&ouid=103159066546104902673&rtpof=true&sd=true",
+  "الخامس الإعدادي": "https://docs.google.com/document/d/1k4DydbjubA-q5j2FwwZAOsNDeCUYUXmA/edit?usp=drivesdk&ouid=103159066546104902673&rtpof=true&sd=true"
+};
+
 const data = {
   "الطالب": {
     "الملازم": ["ملزمة الحاسوب (PDF)", "شرح الفصول", "التطبيقات العملية"],
@@ -370,6 +377,7 @@ function draw() {
   const hasMalzamaTab = (who === "الطالب" && tab === "الملازم") || (who === "المدرّس" && tab === "الخطط");
   const url = malazem[grade];
   const planUrl = who === "المدرّس" && tab === "الخطط" ? yearlyPlans[grade] : null;
+  const recordUrl = who === "المدرّس" && tab === "السجلات" ? gradeRecords[grade] : null;
 
   $("list").replaceChildren(...data[who][tab].map((t, idx) => {
     const li = document.createElement("li");
@@ -388,6 +396,14 @@ function draw() {
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = "فتح / تحميل PDF";
+      li.append(t, a);
+    } else if (t === "سجل الدرجات" && recordUrl) {
+      const a = document.createElement("a");
+      a.className = "item-link";
+      a.href = recordUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "فتح السجل";
       li.append(t, a);
     } else {
       const s = document.createElement("span");
