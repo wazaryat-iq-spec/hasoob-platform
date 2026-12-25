@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة الحاسوب المدرسي — قناة الحاسوب والرياضيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0b235c;
+  --royal:#2346b8;
+  --violet:#6c3bd9;
+  --magenta:#d93b9c;
+  --rose:#ff5ca8;
+  --gold:#e5b343;
+  --gold-light:#ffe69b;
+  --ink:#131d47;
+  --muted:#4b5b8c;
+  --card:rgba(255,255,255,.92);
+  --line:rgba(229,179,67,.65);
+  --shadow:0 16px 38px rgba(17,27,82,.18);
+  padding-top:env(safe-area-inset-top,0);
+  padding-bottom:env(safe-area-inset-bottom,0)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:'Readex Pro',Tahoma,sans-serif;
+  line-height:1.85;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255,92,168,.28), transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(108,59,217,.30), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(35,70,184,.26), transparent 50%),
+    linear-gradient(155deg,#e9efff 0%,#f7e9ff 48%,#dceeff 100%);
+}
+main{width:min(100% - 28px,920px);margin:0 auto;padding:22px 0 56px}
+header{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:clamp(18px,4vw,32px);
+  border:2px solid var(--gold);
+  border-radius:30px;
+  background:linear-gradient(135deg,#0b235c 0%,#4f2bb3 52%,#c9368f 100%);
+  box-shadow:var(--shadow);
+}
+header:before{
+  content:"";
+  position:absolute;inset:7px;
+  border:1px solid rgba(255,230,155,.85);
+  border-radius:23px;
+  pointer-events:none
+}
+header>div{
+  position:relative;
+  z-index:1;
+  max-width:700px;
+  margin:auto;
+  padding:clamp(18px,4vw,28px) 18px;
+  border:1px solid var(--gold-light);
+  border-radius:23px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 10px 26px rgba(10,19,66,.22)
+}
+.logo-wrap{
+  width:96px;height:96px;margin:0 auto 10px;
+  border-radius:26px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#1d4ed8,#7e22ce,#ec4899);
+  box-shadow:0 10px 22px rgba(126,34,206,.28);
+  border:2px solid var(--gold-light)
+}
+h1{
+  color:var(--navy);
+  font-size:clamp(1.45rem,4.5vw,2.25rem);
+  line-height:1.45;
+  margin:8px 0;
+  font-weight:700
+}
+p{margin:4px 0;color:var(--muted)}
+.yt-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:14px;
+  padding:10px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;font-size:.95rem;
+  color:#fff;
+  background:linear-gradient(135deg,#dc2626,#991b1b);
+  border:1.5px solid var(--gold-light);
+  box-shadow:0 8px 18px rgba(220,38,38,.28);
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.yt-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(220,38,38,.36)}
+.panel,section,footer{
+  position:relative;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:24px;
+  padding:12px clamp(14px,3vw,24px) 22px;
+  margin-top:18px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px)
+}
+.panel:after,section:after{
+  content:"";
+  position:absolute;top:0;right:24px;left:24px;height:3px;
+  border-radius:0 0 8px 8px;
+  background:linear-gradient(90deg,var(--royal),var(--magenta),var(--gold))
+}
+h2{
+  color:var(--navy);
+  font-size:clamp(1.08rem,3vw,1.3rem);
+  margin:18px 0 10px;
+  display:flex;align-items:center;gap:10px
+}
+h2:before{
+  content:"";
+  display:inline-block;width:6px;height:1.25em;border-radius:8px;
+  background:linear-gradient(180deg,var(--rose),var(--violet),var(--gold))
+}
+.keys{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 18px}
+button{
+  appearance:none;font:inherit;font-size:.94rem;font-weight:600;
+  color:var(--navy);
+  background:linear-gradient(180deg,#ffffff,#eef3ff);
+  border:1.5px solid #c3cef5;
+  border-bottom:4px solid #8ea3e6;
+  border-radius:14px;
+  padding:9px 17px;min-height:44px;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease
+}
+button:hover{
+  transform:translateY(-2px);
+  border-color:var(--magenta);
+  box-shadow:0 8px 18px rgba(108,59,217,.16)
+}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{
+  color:#fff;
+  background:linear-gradient(135deg,var(--navy),var(--violet) 58%,var(--magenta));
+  border-color:var(--gold-light);
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 7px 18px rgba(108,59,217,.28)
+}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+ul{list-style:none;padding:0;margin:0}
+li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin:9px 0;padding:12px 16px;
+  color:var(--navy);
+  background:linear-gradient(115deg,#ffffff,#f7f0ff);
+  border:1px solid rgba(108,59,217,.22);
+  border-inline-start:5px solid var(--gold);
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(19,29,71,.06)
+}
+li span{
+  color:#fff;
+  background:linear-gradient(135deg,var(--royal),var(--magenta));
+  padding:3px 10px;border-radius:999px;
+  font-size:.78rem;white-space:nowrap
+}
+#q{font-weight:600;color:var(--navy);margin:8px 0 12px}
+#answer{min-height:2.2em;margin:8px 0 12px;padding:4px 10px;color:var(--violet);font-weight:700}
+#next{
+  color:#fff;
+  background:linear-gradient(135deg,var(--navy),var(--violet),var(--magenta));
+  border:1.5px solid var(--gold);
+  border-bottom:4px solid var(--gold);
+  border-radius:999px;
+  padding-inline:24px
+}
+footer{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px 22px;font-size:.9rem
+}
+footer a{color:var(--royal);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:520px){
+  main{width:min(100% - 20px,920px);padding-top:12px}
+  .keys{gap:8px}
+  .keys button{flex:1 1 auto}
+  li{padding:10px 12px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="logo-wrap" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10c7 8 12 13 12 22a12 12 0 1 1-24 0c0-9 5-14 12-22Z" fill="#ffe69b"/>
+          <circle cx="32" cy="34" r="6" fill="#0b235c"/>
+          <path d="M16 49h32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>منصة الحاسوب المدرسي</h1>
+      <p>كل ما يحتاجه الطالب والمدرّس في مادة الحاسوب، مرتّباً حسب الصف.</p>
+      <a class="yt-btn" href="https://www.youtube.com/@MissMethal" target="_blank" rel="noopener noreferrer">
+        قناة الحاسوب والرياضيات (@MissMethal)
+      </a>
+    </div>
+  </header>
+
+  <div class="panel">
+    <h2>من أنت؟</h2>
+    <div class="keys" id="who"></div>
+    <h2>اختر الصف</h2>
+    <div class="keys" id="grade"></div>
+    <h2>اختر القسم</h2>
+    <div class="keys" id="tab"></div>
+  </div>
+
+  <section aria-live="polite">
+    <h2 id="heading"></h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="quiz">
+    <h2>سؤال تدريبي عام</h2>
+    <p id="q"></p>
+    <div class="keys" id="opts"></div>
+    <div id="answer" aria-live="polite"></div>
+    <button id="next">السؤال التالي</button>
+  </section>
+
+  <footer>
+    <span>منصة الحاسوب المدرسي — بإشراف الست مثال عبد الكاظم محمد</span>
+    <a href="https://www.youtube.com/@MissMethal" target="_blank" rel="noopener noreferrer">youtube.com/@MissMethal</a>
+  </footer>
+</main>
+
+<script>
+const data = {
+  "الطالب": {
+    "المناهج": ["فهرس الكتاب", "شرح الفصول", "التطبيقات العملية"],
+    "الملخصات": ["ملخص الفصل الأول", "أهم المصطلحات", "مراجعة ليلة الامتحان"],
+    "الأسئلة": ["أسئلة الفصول", "نماذج امتحانات", "أسئلة مع الأجوبة"],
+    "الجداول": ["جدول الحصص", "جدول الامتحانات"]
+  },
+  "المدرّس": {
+    "الخطط": ["الخطة السنوية", "الخطة اليومية", "خطة المختبر"],
+    "السجلات": ["سجل الدرجات", "متابعة الحضور", "متابعة الواجبات"],
+    "الأسئلة": ["بنك الأسئلة", "نماذج الإجابة"],
+    "الجداول": ["توزيع المنهج على الأشهر", "جدول المختبر"]
+  }
+};
+const grades = ["الأول المتوسط","الثاني المتوسط","الثالث المتوسط","الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي"];
+let who = "الطالب", grade = grades[0], tab = "المناهج";
+const $ = id => document.getElementById(id);
+
+function keys(id, items, cur, pick) {
+  $(id).replaceChildren(...items.map(t => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    b.setAttribute("aria-pressed", t === cur);
+    b.onclick = () => {
+      pick(t);
+      draw();
+      [...$(id).children].find(c => c.textContent === t).focus();
+    };
+    return b;
+  }));
+}
+
+function draw() {
+  if (!data[who][tab]) tab = Object.keys(data[who])[0];
+  keys("who", Object.keys(data), who, v => who = v);
+  keys("grade", grades, grade, v => grade = v);
+  keys("tab", Object.keys(data[who]), tab, v => tab = v);
+  $("heading").textContent = tab + " — " + grade;
+  $("list").replaceChildren(...data[who][tab].map(t => {
+    const li = document.createElement("li");
+    const s = document.createElement("span");
+    s.textContent = "قيد الإضافة";
+    li.append(t, s);
+    return li;
+  }));
+  $("quiz").hidden = who !== "الطالب";
+}
+
+const qs = [
+  ["ما الذي يُعدّ «عقل» الحاسوب؟", ["المعالج", "الشاشة", "الطابعة"], 0],
+  ["أيّ مما يلي من وحدات الإدخال؟", ["السماعة", "لوحة المفاتيح", "الطابعة"], 1],
+  ["أيّ ذاكرة تفقد محتواها عند إطفاء الحاسوب؟", ["القرص الصلب", "ROM", "RAM"], 2]
+];
+let n = 0;
+
+function quiz() {
+  const [q, o, a] = qs[n];
+  $("q").textContent = q;
+  $("answer").textContent = "";
+  $("opts").replaceChildren(...o.map((t, i) => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    b.onclick = () => $("answer").textContent = i === a ? "إجابة صحيحة ✓" : "حاول مرة أخرى";
+    return b;
+  }));
+}
+
+$("next").onclick = () => { n = (n + 1) % qs.length; quiz(); };
+draw();
+quiz();
+</script>
+</body>
+</html>
