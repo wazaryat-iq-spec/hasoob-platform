@@ -260,7 +260,7 @@ const malazem = {
 
 const data = {
   "الطالب": {
-    "المناهج": ["ملزمة الحاسوب (PDF)", "فهرس الكتاب", "شرح الفصول", "التطبيقات العملية"],
+    "الملازم": ["ملزمة الحاسوب (PDF)", "شرح الفصول", "التطبيقات العملية"],
     "الملخصات": ["ملخص الفصل الأول", "أهم المصطلحات", "مراجعة ليلة الامتحان"],
     "الأسئلة": ["أسئلة الفصول", "نماذج امتحانات", "أسئلة مع الأجوبة"],
     "الجداول": ["جدول الحصص", "جدول الامتحانات"]
@@ -298,7 +298,7 @@ const quizByGrade = {
   ]
 };
 
-let who = "الطالب", grade = grades[0], tab = "المناهج", n = 0;
+let who = "الطالب", grade = grades[0], tab = "الملازم", n = 0;
 const $ = id => document.getElementById(id);
 
 function keys(id, items, cur, pick) {
@@ -322,7 +322,7 @@ function draw() {
   keys("tab", Object.keys(data[who]), tab, v => tab = v);
   $("heading").textContent = tab + " — " + grade;
 
-  const hasMalzamaTab = (who === "الطالب" && tab === "المناهج") || (who === "المدرّس" && tab === "الخطط");
+  const hasMalzamaTab = (who === "الطالب" && tab === "الملازم") || (who === "المدرّس" && tab === "الخطط");
   const url = malazem[grade];
 
   $("list").replaceChildren(...data[who][tab].map((t, idx) => {
